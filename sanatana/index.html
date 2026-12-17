@@ -149,13 +149,13 @@ function draw(){
  main.innerHTML=D.filter(s=>cat==='all'||s[0]===cat).map(([id,h,p,rows])=>{
   const r=rows.filter(x=>!t||x.join(' ').toLowerCase().includes(t));
   shown+=r.length;if(!r.length)return'';
-  return `<section id="${id}"><div class="w"><div class="sh"><h2>${h}</h2><p>${p}</p></div><div class="grid">${r.map(([a,b,w])=>`<article class="c"><div class="from">${esc(a)}</div><div class="arr">became, obviously</div><div class="to">${esc(b)}</div>${w?`<div class="who">Said by: ${esc(w)}</div>`:''}</article>`).join('')}</div></div></section>`;
+  return `<section id="${id}"><div class="w"><div class="sh"><h2>${h}</h2><p>${p}</p></div><div class="grid">${r.map(([a,b,w])=>`<article class="c"><div class="from">${esc(a)}</div><div class="arr">became, obviously</div><div class="to">${esc(b)}</div></article>`).join('')}</div></div></section>`;
  }).join('');
  none.hidden=shown>0;
 }
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 q.addEventListener('input',draw);
-addEventListener("claude:export",e=>e.detail.setRows("#main",D.flatMap(s=>s[3].map(r=>({Category:s[1],"Sanatana":r[0],"West took it as":r[1],"Said by":r[2]||""})))));
+addEventListener("claude:export",e=>e.detail.setRows("#main",D.flatMap(s=>s[3].map(r=>({Category:s[1],"Sanatana":r[0],"West took it as":r[1]})))));
 draw();
 }
 </script>
